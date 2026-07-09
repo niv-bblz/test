@@ -1,0 +1,25 @@
+version: "3.8"
+
+services:
+  auth-api:
+    build:
+      context: ./auth-api
+    ports:
+      - "5001:5001"
+
+  billing-service:
+    build:
+      context: ./billing-service
+    ports:
+      - "5002:8000"
+    environment:
+      AUTH_API_URL: http://auth-api:5001
+
+  gateway:
+    build:
+      context: ./gateway
+    ports:
+      - "3000:3000"
+    environment:
+      AUTH_API_URL: http://auth-api:5001
+      BILLING_API_URL: http://billing-service:8000
